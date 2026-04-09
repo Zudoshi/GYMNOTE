@@ -1,0 +1,888 @@
+.gym-app {
+  --main-gradient: linear-gradient(to bottom, #020202, #000000, #040404, #0e0e0e, #0c0c0c);
+
+  --bg-dark: rgba(15, 16, 22, 0);
+  --bg-card: rgba(28, 29, 38, 0.14);
+  --bg-card-hover: rgba(37, 38, 50, 0);
+  --border: rgba(251, 251, 251, 0.18);
+
+  --primary: #d1d1d1;
+  --primary-hover: #bababa;
+  --primary-glow: rgba(204, 204, 204, 0.3);
+  --push-glow: rgba(200, 13, 13, 0.3);
+  --pull-glow: rgba(37, 209, 236, 0.3);
+  --legs-glow: rgba(145, 39, 126, 0.3);
+  
+  
+  --text-main: #f5f5f7;
+  --text-muted: #8e8e9c;
+
+  --color-push: #c80d0d;
+  --color-pull: #25d1ec;
+  --color-legs: #91277e;
+  --color-elite: linear-gradient(45deg, #ffcc00, #ff6600);
+
+  font-family: "Albert Sans", sans-serif;
+  background-image: var(--main-gradient);
+  background-attachment: fixed;
+  background-size: cover;
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.gym-app *,
+.gym-app *::before,
+.gym-app *::after {
+  box-sizing: border-box;
+}
+
+.gym-app .app-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.gym-app .gym-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.gym-app .gym-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.gym-app .gym-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.gym-app .gym-section-title {
+  font-size: 2rem;
+  letter-spacing: 2px;
+  font-family: "New Rocker", system-ui;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+/* ===== GÓRNA WAGA ===== */
+.gym-app .glass-panel {
+  background: rgba(20, 24, 38, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 22px;
+}
+
+.gym-app .weight-input-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.gym-app .weight-display {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto;
+  flex-wrap: nowrap;
+}
+
+.gym-app .weight-value {
+  width: 3.8ch;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  color: #fff;
+  text-align: right;
+  font-family: "New Rocker", system-ui;
+  font-size: 5.6rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.gym-app .weight-value:focus {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: #fff;
+}
+
+.gym-app .unit-label {
+  position: static;
+  transform: none;
+  font-family: "New Rocker", system-ui;
+  color: #adadad;
+  font-size: 3rem;
+  line-height: 1;
+  white-space: nowrap;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.gym-app .number-controls {
+  position: static;
+  display: flex;
+  gap: 8px;
+  width: auto;
+  margin-left: 10px;
+  flex: 0 0 auto;
+}
+
+.gym-app .big-step-btn {
+  width: 56px;
+  height: 56px;
+  background: transparent;
+  color: var(--primary);
+  border: 0;
+  border-radius: 0 !important;
+  font-size: 2.8rem;
+  font-weight: 800;
+  font-family: "New Rocker", system-ui;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  line-height: 1;
+}
+
+.gym-app .big-step-btn:hover {
+  transform: scale(1.05);
+}
+
+.gym-app .big-step-btn:focus,
+.gym-app .big-step-btn:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.gym-app .btn-minus {
+  transform: translateY(-2px);
+}
+
+.gym-app .gym-btn-primary {
+  font-family: "Albert Sans", sans-serif;
+  background: var(--primary);
+  color: #000;
+  border: none;
+  border-radius: 0;
+  padding: 0 25px;
+  height: 48px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.gym-app .gym-btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.gym-app .gym-btn-primary.main-action {
+  width: 100%;
+  max-width: 300px;
+  display: block;
+  margin: 20px auto;
+}
+
+.gym-app .gym-btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 10px 20px;
+  border-radius: 0;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* ===== SEARCH ===== */
+
+.gym-app .search-group {
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto 15px;
+}
+
+.gym-app .gym-search-input {
+  font-family: "New Rocker", system-ui;
+  width: 100%;
+  height: 50px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding-left: 50px;
+  color: white;
+  outline: none;
+}
+
+.gym-app .gym-search-input:focus {
+  outline: none;
+  box-shadow: none;
+  border-color: var(--border);
+  background: var(--bg-card);
+  color: #fff;
+}
+
+.gym-app .search-icon {
+  position: absolute;
+  left: 15px;
+  top: 13px;
+  width: 24px;
+  fill: var(--text-muted);
+}
+
+/* ===== LEGENDA ===== */
+
+.gym-app .legend {
+      display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 100px;
+    flex-wrap: wrap;
+}
+.gym-app #weightChart {
+  width: 100% !important;
+  max-height: 120px;
+}
+.gym-app .legend span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.gym-app .exercise-zone {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  /*background: rgba(255, 255, 255, 0.04);*/
+  /*border-top: 1px solid rgba(255, 255, 255, 0.08);*/
+  /*border-bottom: 1px solid rgba(255, 255, 255, 0.08);*/
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+.foto{
+margin-bottom: -610px;
+}
+.gym-app .exercise-zone-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 28px 20px 32px;
+}
+.gym-app .box {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  margin-right: 5px;
+}
+
+.gym-app .pushC { background: var(--color-push); }
+.gym-app .pullC { background: var(--color-pull); }
+.gym-app .legsC { background: var(--color-legs); }
+
+/* ===== GRID ĆWICZEŃ ===== */
+
+.gym-app #exerciseGrid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: 220px;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 26px 20px 25px;
+  scroll-behavior: smooth;
+  align-items: start;
+}
+
+.gym-app #exerciseGrid::-webkit-scrollbar {
+  height: 5px;
+}
+
+.gym-app #exerciseGrid::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+.gym-app .exercise-card {
+  width: 220px;
+  background: var(--bg-card);
+  border-radius: 0;
+  padding: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+}
+.gym-app .exercise-card.push {
+  border-color: var(--color-push);
+}
+
+.gym-app .exercise-card.pull {
+  border-color: var(--color-pull);
+}
+
+.gym-app .exercise-card.legs {
+  border-color: var(--color-legs);
+}
+
+
+
+
+
+.gym-app .exercise-card.push:hover {
+  border-color: var(--color-push);
+   box-shadow: 0 0 10px var(--push-glow);
+  transform: translateY(-2px);
+}
+
+.gym-app .exercise-card.pull:hover {
+  border-color: var(--color-pull);
+   box-shadow: 0 0 10px var(--pull-glow);
+  transform: translateY(-2px);
+}
+
+.gym-app .exercise-card.legs:hover {
+  border-color: var(--color-legs);
+   box-shadow: 0 0 10px var(--legs-glow);
+  transform: translateY(-2px);
+}
+
+
+.gym-app .exercise-card.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 20px var(--primary-glow);
+  transform: translateY(-5px);
+}
+
+.gym-app .exercise-card.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 20px var(--primary-glow);
+  transform: translateY(-5px);
+}
+
+.gym-app .exercise-card img {
+  width: 100%;
+  border-radius: 1px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.gym-app .exercise-card div {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ===== DODAWANIE SERII ===== */
+
+.gym-app .input-row {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.gym-app .series-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  width: auto;
+  gap: 8px;
+}
+.gym-app .gym-btn-danger {
+  background: #b32020;
+  border: 1px solid #d13b3b;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 0;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: 0.2s;
+}
+
+.gym-app .gym-btn-danger:hover {
+  background: #cf2d2d;
+  transform: translateY(-1px);
+}
+
+@media (min-width: 768px) {
+  .gym-app .footer-actions .gym-btn-danger {
+    margin-top: 0;
+  }
+}
+.gym-app .series-value {
+  width: 4.2ch;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  color: #fff;
+  text-align: right;
+  font-family: "New Rocker", system-ui;
+  font-size: 4rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.gym-app .series-value:focus {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: #fff;
+}
+
+.gym-app .series-unit {
+  font-family: "New Rocker", system-ui;
+  color: #adadad;
+  font-size: 2.4rem;
+  line-height: 1;
+  white-space: nowrap;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.gym-app .series-controls {
+  margin-left: 6px;
+}
+
+/* ===== HISTORIA / REKORDY ===== */
+
+.gym-app .weight-history-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.gym-app .weight-chart-col,
+.gym-app .weight-history-col {
+  min-width: 0;
+}
+
+.gym-app .weight-history-title {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.gym-app .weight-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.gym-app .weight-history-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.gym-app .weight-history-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+.gym-app .weight-entry {
+  background: var(--bg-card);
+  padding: 12px 15px;
+  border-radius: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border);
+  gap: 12px;
+  color: #fff;
+}
+
+.gym-app .weight-entry.highlight {
+  border-color: var(--primary);
+  background: rgba(51, 204, 204, 0.05);
+}
+.gym-app .weight-chart-col {
+  height: 180px;
+}
+
+.gym-app #weightChart {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 180px;
+}
+.gym-app .weight-delete {
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .gym-app .weight-history-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gym-app .weight-history-list {
+    max-height: 180px;
+  }
+}
+
+
+
+.gym-app .gym-entry {
+  background: var(--bg-card);
+  padding: 12px 15px;
+  border-radius: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  gap: 12px;
+  color: #fff;
+}
+
+.gym-app .gym-entry.highlight {
+  border-color: var(--primary);
+  background: rgba(51, 204, 204, 0.05);
+}
+
+.gym-app .gym-delete {
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gym-app .gym-comment {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.gym-app .gym-comment.slow {
+  background: rgba(142, 142, 156, 0.2);
+  color: var(--text-muted);
+  border: 1px solid #444;
+}
+
+.gym-app .gym-comment.medium {
+  background: rgba(62, 142, 227, 0.2);
+  color: var(--color-pull);
+  border: 1px solid var(--color-pull);
+}
+
+.gym-app .gym-comment.good {
+  background: rgba(62, 227, 122, 0.2);
+  color: var(--color-legs);
+  border: 1px solid var(--color-legs);
+  box-shadow: 0 0 10px rgba(62, 227, 122, 0.2);
+}
+
+.gym-app .gym-comment.elite {
+  background: #fff;
+  color: #000;
+  /*box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);*/
+  /*border*/
+}
+
+.gym-app canvas {
+  background: var(--bg-card);
+  border-radius: 0;
+  padding: 15px;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+}
+
+/* ===== UKRYCIE STRZAŁEK W INPUT NUMBER ===== */
+
+.gym-app input[type="number"]::-webkit-inner-spin-button,
+.gym-app input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.gym-app input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.gym-app .weight-chart-container {
+  margin-top: 10px;
+}
+
+.gym-app .weight-year-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.gym-app .year-nav-btn {
+  width: auto;
+  min-width: 52px;
+  margin: 0;
+  padding: 8px 12px;
+}
+
+.gym-app .weight-year-label {
+  min-width: 90px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.gym-app .weight-history-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.gym-app .weight-chart-col,
+.gym-app .weight-history-col {
+  min-width: 0;
+}
+
+.gym-app .weight-chart-col {
+  height: 180px;
+}
+
+.gym-app #weightChart {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 180px;
+}
+
+.gym-app .weight-history-title {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.gym-app .weight-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.gym-app .weight-history-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.gym-app .weight-history-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+.gym-app .weight-entry {
+  background: var(--bg-card);
+  padding: 12px 15px;
+  border-radius: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border);
+  gap: 12px;
+  color: #fff;
+}
+
+.gym-app .weight-entry.highlight {
+  border-color: var(--primary);
+  background: rgba(51, 204, 204, 0.05);
+}
+
+.gym-app .weight-delete {
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.gym-app .footer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gym-app .exercise-year-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.gym-app .footer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+
+@media (max-width: 768px) {
+  .gym-app .footer-actions {
+    flex-direction: row;
+  }
+
+  .gym-app .footer-actions .gym-btn-secondary {
+    margin-top: 0;
+  }
+}
+
+
+  .gym-app .weight-history-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gym-app .weight-chart-col {
+    height: 150px;
+  }
+
+  .gym-app #weightChart {
+    max-height: 150px;
+  }
+
+  .gym-app .weight-history-list {
+    max-height: 180px;
+  }
+}
+/* ===== MOBILE ===== */
+
+@media (max-width: 768px) {
+  .gym-app {
+    padding: 16px;
+  }
+
+  .gym-app .gym-section-title {
+    font-size: 1.8rem;
+  }
+
+  .gym-app .weight-value {
+    font-size: 4.6rem;
+    width: 3.3ch;
+  }
+
+  .gym-app .unit-label {
+    font-size: 2.4rem;
+  }
+
+  .gym-app .big-step-btn {
+    width: 46px;
+    height: 46px;
+    font-size: 2.2rem;
+  }
+
+  .gym-app .series-value {
+    font-size: 3rem;
+    width: 3.6ch;
+  }
+
+  .gym-app .series-unit {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gym-app .gym-title {
+    font-size: 1.7rem;
+  }
+
+  .gym-app .gym-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .gym-app .gym-section-title {
+    font-size: 1.5rem;
+  }
+
+  .gym-app .weight-display {
+    gap: 6px;
+  }
+
+  .gym-app .weight-value {
+    font-size: 4rem;
+    width: 3.3ch;
+  }
+
+  .gym-app .unit-label {
+    font-size: 2rem;
+  }
+
+  .gym-app .number-controls {
+    gap: 4px;
+    margin-left: 4px;
+  }
+
+  .gym-app .big-step-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.8rem;
+  }
+
+  .gym-app .series-wrap {
+    gap: 6px;
+  }
+
+  .gym-app .series-value {
+    font-size: 3.3rem;
+    width: 3ch;
+  }
+
+  .gym-app .series-unit {
+    font-size: 1.7rem;
+  }
+
+  .gym-app .exercise-card {
+    flex: 0 0 105px;
+  }
+}
